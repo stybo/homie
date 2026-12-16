@@ -1,7 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { redact } from "@tanstack/redact/vite";
 import react from "@vitejs/plugin-react";
 import { nitro } from "nitro/vite";
 import { defineConfig } from "vite-plus";
@@ -148,10 +147,13 @@ export default defineConfig({
 				},
 			},
 		}),
-		nitro(),
+		nitro({
+			compressPublicAssets: {
+				gzip: true,
+			},
+		}),
 		tailwindcss(),
 		react({ compiler: true }),
-		process.env.HOMIE_RUNTIME !== "react" && redact(),
 	],
 	resolve: {
 		alias: {
